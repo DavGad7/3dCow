@@ -1,0 +1,56 @@
+# Visual Studio
+.vs/
+*.VC.db
+*.VC.VC.opendb
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Build folders
+build/
+Debug/
+Release/
+x64/
+
+# CMake
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+install_manifest.txt
+
+# Generated Visual Studio files
+*.ilk
+*.pdb
+*.obj
+*.exp
+*.idb
+*.ipdb
+
+# Vcpkg artifacts (optional - keep if you want to include vcpkg in repo)
+vcpkg_installed/
+vcpkg/
+
+# OS files
+Thumbs.db
+.DS_Store
+
+# Logs
+*.log
+
+# Generated executables
+*.exe
+
+# Temporary files
+*.tmp
+*.swp
+
+# Node / Python envs
+node_modules/
+.env
+
+# Others
+*.7z
+*.zip
+*.tar.gz

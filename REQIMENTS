@@ -1,0 +1,23 @@
+REQIMENTS for 3dCow
+
+דרישות מערכת ותלויות לבניית הפרויקט (Windows)
+
+1) כלים בסיסיים
+   - CMake >= 3.20
+   - Visual Studio (MSVC) או כל קומפיילר תואם ל‑MSVC (עם כלי בנייה MSBuild)
+   - PowerShell (לסקריפטים בהרצה)
+
+2) vcpkg (מומלץ) - הורדה והתקנה מקומית
+   git clone https://github.com/microsoft/vcpkg.git vcpkg
+   cd vcpkg
+   .\bootstrap-vcpkg.bat
+
+3) חבילות דרושות דרך vcpkg (triplet בדוגמה: x64-windows-static)
+   .\vcpkg.exe install freeglut:x64-windows-static
+   .\vcpkg.exe install glfw3:x64-windows-static
+   .\vcpkg.exe install glad:x64-windows-static
+
+4) שימוש ב‑vcpkg עם CMake
+   הרצת CMake עם ציון toolchain של vcpkg:
+   cmake -S . -B build -DCMAKE_TOOLCHAIN_FILE=C:/path/to/vcpkg/scripts/buildsystems/vcpkg.cmake -DVCPKG_TARGET_TRIPLET=x64-windows-static
+   cmake --build build --config Release
