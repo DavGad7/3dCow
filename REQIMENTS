@@ -7,17 +7,18 @@ REQIMENTS for 3dCow
    - Visual Studio (MSVC) או כל קומפיילר תואם ל‑MSVC (עם כלי בנייה MSBuild)
    - PowerShell (לסקריפטים בהרצה)
 
-2) vcpkg (מומלץ) - הורדה והתקנה מקומית
-   git clone https://github.com/microsoft/vcpkg.git vcpkg
-   cd vcpkg
+2) vcpkg (מומלץ) - התקנה חיצונית
+   התקן vcpkg במערכת שלך (אל תכלול את התיקייה בפרויקט). לדוגמה:
+   git clone https://github.com/microsoft/vcpkg.git C:/tools/vcpkg
+   cd C:/tools/vcpkg
    .\bootstrap-vcpkg.bat
 
 3) חבילות דרושות דרך vcpkg (triplet בדוגמה: x64-windows-static)
-   .\vcpkg.exe install freeglut:x64-windows-static
-   .\vcpkg.exe install glfw3:x64-windows-static
-   .\vcpkg.exe install glad:x64-windows-static
+   C:/tools/vcpkg/vcpkg.exe install freeglut:x64-windows-static
+   C:/tools/vcpkg/vcpkg.exe install glfw3:x64-windows-static
+   C:/tools/vcpkg/vcpkg.exe install glad:x64-windows-static
 
 4) שימוש ב‑vcpkg עם CMake
-   הרצת CMake עם ציון toolchain של vcpkg:
-   cmake -S . -B build -DCMAKE_TOOLCHAIN_FILE=C:/path/to/vcpkg/scripts/buildsystems/vcpkg.cmake -DVCPKG_TARGET_TRIPLET=x64-windows-static
+   הרצת CMake עם ציון toolchain של vcpkg (החלף את הנתיב לפי ההתקנה שלך):
+   cmake -S . -B build -DCMAKE_TOOLCHAIN_FILE=C:/tools/vcpkg/scripts/buildsystems/vcpkg.cmake -DVCPKG_TARGET_TRIPLET=x64-windows-static
    cmake --build build --config Release

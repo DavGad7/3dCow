@@ -13,32 +13,24 @@ add_executable(CartoonCow
     src/cow/cow.hpp src/cow/cow.cpp
 )
 
-# freeglut via vcpkg (direct import)
-if(NOT DEFINED VCPKG_INSTALLED_DIR)
-    set(VCPKG_INSTALLED_DIR "${CMAKE_SOURCE_DIR}/vcpkg/installed")
-endif()
-if(NOT DEFINED VCPKG_TARGET_TRIPLET)
-    set(VCPKG_TARGET_TRIPLET x64-windows-static)
-endif()
-set(_VCPKG_TRIP "${VCPKG_INSTALLED_DIR}/${VCPKG_TARGET_TRIPLET}")
+# Try to find freeglut on the system. If you use vcpkg, supply a toolchain
+# file when invoking CMake, for example:
+#   cmake -S . -B build -DCMAKE_TOOLCHAIN_FILE=C:/path/to/vcpkg/scripts/buildsystems/vcpkg.cmake -DVCPKG_TARGET_TRIPLET=x64-windows-static
 
 find_package(OpenGL REQUIRED)
-# minimal import of freeglut
-find_path(GLUT_INCLUDE_DIR NAMES GL/glut.h PATHS "${_VCPKG_TRIP}/include" NO_DEFAULT_PATH REQUIRED)
-find_library(GLUT_LIB_RELEASE NAMES freeglut_static freeglut PATHS "${_VCPKG_TRIP}/lib" NO_DEFAULT_PATH)
-find_library(GLUT_LIB_DEBUG   NAMES freeglut_staticd freeglutd PATHS "${_VCPKG_TRIP}/debug/lib" "${_VCPKG_TRIP}/lib" NO_DEFAULT_PATH)
+find_path(GLUT_INCLUDE_DIR NAMES GL/glut.h)
+find_library(GLUT_LIB_RELEASE NAMES freeglut_static freeglut)
+find_library(GLUT_LIB_DEBUG   NAMES freeglut_staticd freeglutd)
+
 if(NOT GLUT_LIB_RELEASE)
-    message(FATAL_ERROR "Could not find freeglut release library in ${_VCPKG_TRIP}/lib")
+    message(FATAL_ERROR "Could not find freeglut library. Install freeglut system-wide or configure vcpkg and call CMake with -DCMAKE_TOOLCHAIN_FILE=")
 endif()
+
 add_library(GLUT::GLUT UNKNOWN IMPORTED)
 set_target_properties(GLUT::GLUT PROPERTIES
     IMPORTED_LOCATION_RELEASE "${GLUT_LIB_RELEASE}"
     IMPORTED_LOCATION_DEBUG   "${GLUT_LIB_DEBUG}"
     INTERFACE_INCLUDE_DIRECTORIES "${GLUT_INCLUDE_DIR}"
-)
-set_target_properties(GLUT::GLUT PROPERTIES
-    IMPORTED_LOCATION_MINSIZEREL "${GLUT_LIB_RELEASE}"
-    IMPORTED_LOCATION_RELWITHDEBINFO "${GLUT_LIB_RELEASE}"
 )
 
 # link
